@@ -1,0 +1,99 @@
+model {
+
+    // Персоны
+    retail-customer retail-customer
+    
+    cc-operator cc-operator
+    partner-cc-operator partner-cc-operator
+    deposits-backoffice deposits-backoffice
+    credits-backoffice credits-backoffice
+    it-operator it-operator
+
+    // Системы
+    deposit-platform deposit-platform
+    callcenter-system callcenter-system
+    partner-cc-system partner-cc-system
+    abs-system abs-system
+    file-transfer-system file-transfer-system
+    monitoring-system monitoring-system
+
+    //
+    // Связи «человек ↔ система»
+    //
+
+    // Клиенты звонят в оба КЦ
+    retail-customer -> callcenter-system
+        'Звонит в КЦ банка, уточняет условия депозитов'
+
+    retail-customer -> partner-cc-system
+        'Звонит в партнёрский КЦ, уточняет условия депозитов'
+
+    // Операторы работают в своих системах
+    cc-operator -> callcenter-system
+        'Рабочее место оператора КЦ'
+
+    partner-cc-operator -> partner-cc-system
+        'Рабочее место оператора партнёрского КЦ'
+
+    // Бэк-офис управляет ставками
+    deposits-backoffice -> deposit-platform
+        'Настраивает и утверждает ставки по депозитам'
+
+    credits-backoffice -> abs-system
+        'Работает с данными по кредитному риску в АБС'
+
+    it-operator -> deposit-platform
+        'Поддерживает платформу депозитов'
+    it-operator -> callcenter-system
+        'Поддерживает систему КЦ'
+    it-operator -> file-transfer-system
+        'Поддерживает файловый шлюз для партнёра'
+
+    //
+    // Связи «система ↔ система»
+    //
+
+    // Платформа депозитов ↔ АБС
+    deposit-platform -[https]-> abs-system
+        'Читает агрегированные данные риска из витрины АБС (read-only)'
+
+    // Внутренний КЦ ↔ платформа депозитов
+    callcenter-system -[https]-> deposit-platform
+        'Запрашивает актуальные ставки по депозитам по API'
+
+    deposit-platform -[https]-> callcenter-system
+        'Возвращает список депозитных продуктов и ставок для КЦ'
+
+    // Партнёрский КЦ ↔ платформа депозитов через файловый шлюз
+    deposit-platform -[file]-> file-transfer-system
+        'Формирует и передаёт файл с актуальными ставками'
+
+    file-transfer-system -[file]-> partner-cc-system
+        'Доставляет файл ставок в систему партнёрского КЦ'
+
+    // Мониторинг
+    deposit-platform -[https]-> monitoring-system
+        'Отправляет метрики и логи по API ставок и экспорту файлов'
+
+    callcenter-system -[https]-> monitoring-system
+        'Метрики запросов ставок и ошибок КЦ'
+
+    file-transfer-system -[https]-> monitoring-system
+        'Метрики успешной/неуспешной доставки файлов партнёру'
+
+}
+
+views {
+
+    view context-task4 {
+        title 'Передача ставок в кол-центры — контекст (Task4)'
+        include *,
+            deposit-platform,
+            callcenter-system,
+            partner-cc-system,
+            abs-system,
+            file-transfer-system,
+            monitoring-system
+    }
+
+}

@@ -1,0 +1,115 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36" version="25.0.3">
+  <diagram id="6faDem5PxRRIMGQd80wj" name="Roadmap">
+    <mxGraphModel dx="5865" dy="3849" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="2339" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="QlwB00z0-otb056kdUWZ-3" value="" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="-2500" y="-1146.8" width="1610" height="226.8" as="geometry" />
+        </mxCell>
+        <mxCell id="QlwB00z0-otb056kdUWZ-4" value="T1 - Проектирование API ставок и формата файла для партнёра" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="-2480" y="-1120" width="350" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="QlwB00z0-otb056kdUWZ-5" value="T4 – Реализация API ставок и джобы экспорта файла" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="-2100" y="-1050" width="630" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="QlwB00z0-otb056kdUWZ-6" value="&lt;div&gt;Платформа онлайн-депозитов&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" parent="1" vertex="1">
+          <mxGeometry x="-2660" y="-1146.8" width="150" height="226.8" as="geometry" />
+        </mxCell>
+        <mxCell id="QlwB00z0-otb056kdUWZ-7" value="Система КЦ банка" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" parent="1" vertex="1">
+          <mxGeometry x="-2660" y="-899" width="150" height="226" as="geometry" />
+        </mxCell>
+        <mxCell id="QlwB00z0-otb056kdUWZ-8" value="Q1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=18;fontStyle=1;align=center;rounded=0;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="-2500" y="-1240" width="800" height="74.4" as="geometry" />
+        </mxCell>
+        <mxCell id="QlwB00z0-otb056kdUWZ-14" value="Сисема Партнёрского КЦ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" parent="1" vertex="1">
+          <mxGeometry x="-2660" y="-650" width="150" height="226" as="geometry" />
+        </mxCell>
+        <mxCell id="QlwB00z0-otb056kdUWZ-15" value="Инфраструктура и безопасность / Бэк-офис" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontSize=18;" parent="1" vertex="1">
+          <mxGeometry x="-2660" y="-390" width="150" height="226" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-2" value="Q2" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=18;fontStyle=1;align=center;rounded=0;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="-1690" y="-1240" width="800" height="74.4" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-3" value="T8 – Оптимизация и нагрузочное тестирование Сервиса ставок" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-1470" y="-989" width="550" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-5" value="" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-2500" y="-899" width="1610" height="226.8" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-6" value="T3 – Согласование формата файла и процесса импорта" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-2480" y="-872.2" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-7" value="T5 – Реализация API-клиента, кэша и экранов ставок" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-2200" y="-802.2" width="630" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-8" value="T9 – E2E-тесты и обучение операторов" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-1570" y="-741.2" width="650" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-9" value="" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-2500" y="-650" width="1610" height="226.8" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-10" value="T3 – Согласование формата файла и процесса импорта" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-2480" y="-623.2" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-11" value="T6 – Реализация импорта файла и локальной витрины ставок" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-2190" y="-553.2" width="810" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-12" value="T10 – Тесты совместно с банком и запуск в эксплуатацию" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-1380" y="-492.2" width="460" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-13" value="" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-2500" y="-390" width="1610" height="226.8" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-15" value="T7 – Канал передачи файлов и безопасность" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-2190" y="-293.2" width="720" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-16" value="T11 – Регламенты обновления ставок и работы КЦ" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-1470" y="-232.20000000000005" width="550" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-17" value="" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-870" y="-1146.8" width="1610" height="226.8" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-18" value="T12 – Расширение экспорта и API на другие продукты (кредиты, накопительные)" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-850" y="-1120" width="980" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-20" value="Q3" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=18;fontStyle=1;align=center;rounded=0;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="-870" y="-1240" width="800" height="74.4" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-21" value="Q4" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=18;fontStyle=1;align=center;rounded=0;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="-60" y="-1240" width="800" height="74.4" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-22" value="T13 – Подготовка к событийной модели (через Kafka) для внутренних систем" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="-989" width="570" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-23" value="" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-870" y="-899" width="1610" height="226.8" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-24" value="T14 – Поддержка консультаций по новым продуктам и спецакциям" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-850" y="-872.2" width="520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-26" value="&lt;span style=&quot;background-color: initial;&quot; data-end=&quot;3205&quot; data-start=&quot;3118&quot;&gt;T15 – Более глубокая персонализация подсказок оператору (на базе доп. полей из API)&lt;/span&gt;&lt;br/&gt;&lt;h3 data-end=&quot;3225&quot; data-start=&quot;3207&quot;&gt;&lt;/h3&gt;" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-330" y="-741.2" width="1040" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-27" value="" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-870" y="-650" width="1610" height="226.8" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-28" value="T16 – Расширение формата файла, поддержка дополнительных продуктов" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-850" y="-623.2" width="510" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-30" value="T17 – Улучшения UX операторов (фильтры, подсказки, отчёты по обращениям)" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-340" y="-492.2" width="1050" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-31" value="" style="shape=rect;fillColor=#fff2cc;strokeColor=none;fontSize=24;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-870" y="-390" width="1610" height="226.8" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-32" value="T18 – Усиление мониторинга (корреляция ставок, алерты на рассинхронизацию)" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-840" y="-293.2" width="420" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_3Kg_0cd01NhnzfY6NL9-33" value="T19 – Аудит и доработка процесса передачи файлов партнёру" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacing=5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-420" y="-224" width="450" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

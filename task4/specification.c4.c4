@@ -1,0 +1,254 @@
+specification {
+
+    //
+    // Персоны
+    //
+
+    element retail-customer {
+        title 'Клиент банка'
+        notation 'Person'
+        style {
+            shape person
+            color primary
+        }
+    }
+
+    element cc-operator {
+        title 'Оператор кол-центра банка'
+        notation 'Person'
+        style {
+            shape person
+            color primary
+        }
+    }
+
+    element partner-cc-operator {
+        title 'Оператор партнёрского кол-центра'
+        notation 'Person'
+        style {
+            shape person
+            color secondary
+        }
+    }
+
+    element deposits-backoffice {
+        title 'Сотрудник бэк-офиса депозитов'
+        notation 'Person'
+        style {
+            shape person
+            color primary
+        }
+    }
+
+    element credits-backoffice {
+        title 'Сотрудник бэк-офиса кредитов'
+        notation 'Person'
+        style {
+            shape person
+            color primary
+        }
+    }
+
+    element it-operator {
+        title 'ИТ-администратор'
+        notation 'Person'
+        style {
+            shape person
+            color muted
+        }
+    }
+
+    //
+    // Системы (System)
+    //
+
+    element deposit-platform {
+        title 'Платформа онлайн-депозитов'
+        summary 'Сервисы ставок и заявок по депозитам'
+        technology '.NET / Java, MS SQL / Oracle'
+        notation 'System'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element callcenter-system {
+        title 'Система кол-центра банка'
+        summary 'Рабочее место операторов КЦ'
+        technology 'React.js, Spring Boot, PostgreSQL'
+        notation 'System'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element partner-cc-system {
+        title 'Система партнёрского кол-центра'
+        summary 'Внешняя система КЦ партнёра'
+        technology 'Внешняя платформа КЦ'
+        notation 'System'
+        style {
+            shape rectangle
+            color secondary
+        }
+    }
+
+    element abs-system {
+        title 'АБС'
+        summary 'Автоматизированная банковская система'
+        technology 'Delphi, Oracle, PL/SQL'
+        notation 'System'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element file-transfer-system {
+        title 'Файловый шлюз для партнёрского КЦ'
+        summary 'Безопасная передача файлов ставок партнёру'
+        technology 'Secure file transfer'
+        notation 'System'
+        style {
+            shape rectangle
+            color secondary
+        }
+    }
+
+    element monitoring-system {
+        title 'Мониторинг и алертинг'
+        summary 'Сбор метрик и алертирование интеграций'
+        technology 'Prometheus / Grafana / др.'
+        notation 'System'
+        style {
+            shape rectangle
+            color muted
+        }
+    }
+
+    //
+    // Контейнеры (для будущих контейнерных диаграмм)
+    //
+
+    // Платформа депозитов
+    element deposit-rate-service {
+        title 'Сервис ставок по депозитам'
+        summary 'API ставок для каналов и КЦ'
+        technology '.NET / Java'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element deposit-rate-db {
+        title 'БД ставок по депозитам'
+        summary 'Хранение продуктов и ставок'
+        technology 'MS SQL / Oracle'
+        notation 'Container'
+        style {
+            shape cylinder
+            color primary
+        }
+    }
+
+    element deposit-export-job {
+        title 'Job экспорта ставок партнёру'
+        summary 'Формирует файлы ставок для партнёрского КЦ'
+        technology 'Scheduled job / service'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    // Система КЦ банка
+    element cc-frontend {
+        title 'UI кол-центра'
+        summary 'Веб-интерфейс оператора'
+        technology 'React.js'
+        notation 'Container'
+        style {
+            shape browser
+            color primary
+        }
+    }
+
+    element cc-backend {
+        title 'Бэкенд кол-центра'
+        summary 'API и бизнес-логика КЦ'
+        technology 'Spring Boot'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element cc-db {
+        title 'БД КЦ'
+        summary 'Хранение обращений и локального кэша ставок'
+        technology 'PostgreSQL'
+        notation 'Container'
+        style {
+            shape cylinder
+            color primary
+        }
+    }
+
+    // Партнёрский кол-центр
+    element partner-cc-backend {
+        title 'Бэкенд партнёрского КЦ'
+        summary 'Импорт файлов ставок и витрина ставок'
+        technology 'Зависит от платформы партнёра'
+        notation 'Container'
+        style {
+            shape rectangle
+            color secondary
+        }
+    }
+
+    element partner-cc-db {
+        title 'БД партнёрского КЦ'
+        summary 'Структуры для хранения ставок'
+        technology 'БД партнёра'
+        notation 'Container'
+        style {
+            shape cylinder
+            color secondary
+        }
+    }
+
+    // АБС — витрина риска
+    element abs-risk-views {
+        title 'Витрина риска АБС'
+        summary 'Агрегированные показатели риска для расчёта ставок'
+        technology 'Oracle views / materialized views'
+        notation 'Container'
+        style {
+            shape cylinder
+            color primary
+        }
+    }
+
+    //
+    // Типы связей
+    //
+
+    relationship https {
+        technology 'HTTPS'
+    }
+
+    relationship db {
+        technology 'TCP/IP'
+    }
+
+    relationship file {
+        technology 'Secure file transfer'
+    }
+
+}

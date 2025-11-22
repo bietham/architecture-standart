@@ -1,0 +1,95 @@
+specification {
+
+    
+
+    element deposit-rate-admin-ui {
+        title 'Админ-UI ставок'
+        summary 'Веб-интерфейс бэк-офиса для управления ставками'
+        technology 'Web UI (.NET / React / др.)'
+        notation 'Container'
+        style {
+            shape browser
+            color primary
+        }
+    }
+
+
+}
+
+model {
+
+    //
+    // Платформа депозитов как система
+    //
+    extend deposit-platform {
+
+        // Контейнеры внутри платформы
+        deposit-rate-service deposit-rate-service
+        deposit-rate-db deposit-rate-db
+        deposit-rate-admin-ui deposit-rate-admin-ui
+        deposit-export-job deposit-export-job
+
+        //
+        // Внутренние связи платформы
+        //
+
+        // Админский UI работает через сервис ставок
+        deposit-rate-admin-ui -[https]-> deposit-rate-service
+            'UI бэк-офиса вызывает API управления ставками'
+
+        // Бизнес-логика ставок работает с БД
+        deposit-rate-service -[db]-> deposit-rate-db
+            'Читает и сохраняет продукты, базовые ставки и правила'
+
+        // Job экспорта читает те же данные
+        deposit-export-job -[db]-> deposit-rate-db
+            'Читает актуальные ставки для формирования файла партнёру'
+
+    }
+
+    //
+    // Внешние связи (элементы уже есть в общей спецификации/контексте)
+    //
+
+    // Бэк-офис депозитов настраивает ставки через админ-UI
+    deposits-backoffice -> deposit-platform.deposit-rate-admin-ui
+        'Создаёт и обновляет ставки/продукты в едином интерфейсе'
+
+    // Кредитный бэк-офис даёт входные данные через АБС (не напрямую в платформу)
+    credits-backoffice -> abs-system
+        'Работает с данными по риску в АБС (существующий процесс)'
+
+    // Сервис ставок читает витрину риска в АБС только для чтения
+    deposit-platform.deposit-rate-service -[db]-> abs-system.abs-risk-views
+        'Использует агрегированные показатели риска/лимитов (read-only)'
+
+    // Внутренний КЦ получает ставки по API сервиса ставок
+    callcenter-system -[https]-> deposit-platform.deposit-rate-service
+        'Запрашивает актуальные ставки для консультации клиента'
+
+    // Job экспорта формирует файлы и передаёт их во файловый шлюз
+    deposit-platform.deposit-export-job -[file]-> file-transfer-system
+        'Выгружает файл ставок для партнёрского КЦ'
+
+    // Мониторинг: метрики API и экспорта
+    deposit-platform.deposit-rate-service -[https]-> monitoring-system
+        'Отправляет метрики доступности и времени ответа API ставок'
+
+    deposit-platform.deposit-export-job -[https]-> monitoring-system
+        'Метрики успешных/ошибочных выгрузок файлов партнёру'
+
+}
+
+views {
+
+    view deposit-containers-task4 {
+        title 'Платформа депозитов — контейнерная диаграмма (Task4)'
+        include *,
+            deposit-platform.*,
+            abs-system.abs-risk-views,
+            callcenter-system,
+            file-transfer-system,
+            monitoring-system
+    }
+
+}

@@ -1,0 +1,126 @@
+model {
+
+    // Персоны
+    retail-customer retail-customer
+    branch-employee branch-employee
+    cc-operator cc-operator
+    partner-cc-operator partner-cc-operator
+    deposits-backoffice deposits-backoffice
+    credits-backoffice credits-backoffice
+    it-operator it-operator
+
+    // Системы верхнего уровня
+    public-site public-site
+    internet-bank internet-bank
+    deposit-platform deposit-platform
+    callcenter-system callcenter-system
+    partner-cc-system partner-cc-system
+    abs-system abs-system
+    sms-gateway-system sms-gateway-system
+    telecom-operator telecom-operator
+    email-system email-system
+    kafka-broker kafka-broker
+
+    // Связи «человек → система»
+
+    retail-customer -> public-site
+        'Просматривает депозиты и подаёт заявку (новый клиент)'
+
+    retail-customer -> internet-bank
+        'Подаёт заявку на депозит (существующий клиент)'
+
+    cc-operator -> callcenter-system
+        'Обрабатывает обращения и звонки по депозитам'
+
+    partner-cc-operator -> partner-cc-system
+        'Работает с лидами по депозитам'
+
+    branch-employee -> abs-system
+        'Идентифицирует клиента, открывает депозит в АБС'
+
+    deposits-backoffice -> deposit-platform
+        'Обрабатывает заявки и управляет ставками'
+
+    credits-backoffice -> deposit-platform
+        'Настраивает параметры риска и спецусловия'
+
+    it-operator -> internet-bank
+        'Поддержка и администрирование'
+    it-operator -> deposit-platform
+        'Поддержка новых сервисов депозитов'
+    it-operator -> abs-system
+        'Поддержка АБС'
+    it-operator -> callcenter-system
+        'Поддержка системы кол-центра'
+
+    // Связи «система ↔ система» (уровень контекста)
+
+    // Каналы → платформа депозитов
+    public-site -[https]-> deposit-platform
+        'API ставок и приём заявок (сайт)'
+
+    internet-bank -[https]-> deposit-platform
+        'API ставок и приём заявок (ИБ)'
+
+    // Платформа депозитов ↔ КЦ
+    deposit-platform -[https]-> callcenter-system
+        'Передаёт заявки / лиды в КЦ'
+
+    callcenter-system -[https]-> deposit-platform
+        'Обновляет статусы заявок по результатам звонков'
+
+    // Партнёрский КЦ → платформа депозитов
+    partner-cc-system -[file]-> deposit-platform
+        'Пакетная передача лидов партнёра'
+
+    // Платформа депозитов ↔ АБС (через людей и интеграции)
+    deposit-platform -> abs-system
+        'Используется бэк-офисом для открытия депозитов в АБС (MVP: вручную)'
+    
+    abs-system -> internet-bank
+        'Предоставляет данные по уже открытым депозитам через существующую интеграцию'
+
+    // Ставки / риск: платформа ↔ АБС
+    deposit-platform -[https]-> abs-system
+        'Опционально: получение агрегированных данных риска / ограничений'
+
+    // СМС и события
+    deposit-platform -[https]-> sms-gateway-system
+        'Отправка СМС о ставке и открытии депозита'
+
+    internet-bank -[https]-> sms-gateway-system
+        'Запрос OTP СМС для подтверждения заявки'
+
+    sms-gateway-system -[sms]-> telecom-operator
+        'Передача СМС во внешнюю сеть оператора'
+
+    // Почта остаётся в контексте для «ручных» кейсов
+    deposits-backoffice -[file]-> email-system
+        'Письма по нетиповым кейсам / отчётам'
+    credits-backoffice -[file]-> email-system
+        'Письма по кредитному риску / ограничениям'
+
+    // Событийная шина (на перспективу)
+    deposit-platform -[event]-> kafka-broker
+        'Публикация событий по заявкам и депозитам'
+
+}
+
+views {
+
+    view context {
+        title 'Диаграмма контекста'
+        include *,
+            public-site,
+            internet-bank,
+            deposit-platform,
+            callcenter-system,
+            partner-cc-system,
+            abs-system,
+            sms-gateway-system,
+            telecom-operator,
+            email-system,
+            kafka-broker
+    }
+
+}

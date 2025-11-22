@@ -1,0 +1,74 @@
+@startuml
+!include <c4/C4_Container.puml>
+
+title АБС — контейнерная диаграмма
+
+Person(RetailCustomer, "Клиент банка", "Просматривает и оформляет депозиты через цифровые каналы")
+Person(CcOperator, "Оператор кол-центра", "Обрабатывает обращения и звонки по депозитам")
+Person(PartnerCcOperator, "Оператор партнёрского кол-центра", "Работает с лидами по депозитам")
+Person(DepositsBackoffice, "Сотрудник бэк-офиса депозитов", "Обрабатывает заявки и управляет ставками")
+Person(CreditsBackoffice, "Сотрудник бэк-офиса кредитов", "Оценивает риск и спецусловия по депозитам")
+Person(ItOperator, "Сотрудник ИТ / администратор", "Поддерживает АБС и интеграции")
+Person(BranchEmployee, "Сотрудник отделения", "Идентифицирует клиента и оформляет депозит при визите")
+
+System(PublicSite, "Публичный сайт банка", "PHP, React.js", "Информационный сайт, точка входа для новых клиентов")
+System(PartnerCcSystem, "Система партнёрского кол-центра", "Внешняя система", "Внешний КЦ партнёра")
+System(EmailSystem, "Корпоративная почта", "SMTP", "Обмен письмами и файлами между фронт- и бэк-офисом")
+System(InternetBank, "Интернет-банк", "ASP.NET MVC 4.5, .NET Framework", "Онлайн-канал для существующих клиентов")
+System(DepositPlatform, "Платформа онлайн-депозитов", ".NET / Java, MS SQL / Oracle", "Сервисы заявок и ставок по депозитам")
+System(CallcenterSystem, "Система кол-центра банка", "React.js, Spring Boot, PostgreSQL", "CRM-платформа подрядчика, используется как КЦ")
+System(SmsGatewaySystem, "СМС-шлюз", "HTTP API", "Шлюз банка для отправки СМС")
+System(KafkaBroker, "Kafka", "Kafka", "Брокер сообщений для асинхронных интеграций")
+System(TelecomOperator, "Телеком-оператор", "SMPP / SMS", "Внешний оператор связи для СМС")
+
+System_Boundary(AbsSystemBoundary, "АБС") {
+  Container(AbsDesktopClient, "Десктоп-клиент АБС", "Delphi", "Рабочее место сотрудников фронта и бэка")
+  Container(AbsBatch, "Пакетные задачи АБС", "PL/SQL jobs / batch", "Ночные и плановые задания, отчёты и агрегации")
+  Container(AbsCore, "Сервер приложений АБС", "Delphi / PL/SQL", "Серверная логика АБС: депозиты, кредиты и прочие операции")
+  ContainerDb(AbsRiskViews, "Витрина риска АБС", "Oracle views / materialized views", "Агрегированные показатели риска для внешнего чтения")
+  ContainerDb(AbsOracleDb, "База данных АБС", "Oracle", "Счета, депозиты, кредиты, проводки")
+}
+
+Rel(RetailCustomer, PublicSite, "Просматривает депозиты и подаёт заявку как новый клиент", "HTTPS")
+Rel(RetailCustomer, InternetBank, "Подаёт заявку на депозит как существующий клиент", "HTTPS")
+
+Rel(CcOperator, CallcenterSystem, "Обрабатывает обращения и звонки по депозитам", "UI")
+Rel(PartnerCcOperator, PartnerCcSystem, "Работает с лидами по депозитам", "UI")
+
+Rel(DepositsBackoffice, DepositPlatform, "Обрабатывает заявки и управляет ставками", "UI / админка")
+Rel(DepositsBackoffice, EmailSystem, "Обменивается файлами и письмами по депозитам", "File transfer")
+Rel(CreditsBackoffice, DepositPlatform, "Настраивает параметры риска и спецусловия", "UI / админка")
+Rel(CreditsBackoffice, EmailSystem, "Обменивается файлами и письмами по риску", "File transfer")
+
+Rel(ItOperator, InternetBank, "Поддержка и администрирование интернет-банка", "")
+Rel(ItOperator, DepositPlatform, "Поддержка новых сервисов депозитов", "")
+Rel(ItOperator, CallcenterSystem, "Поддержка системы кол-центра", "")
+Rel(ItOperator, AbsCore, "Администрирует АБС, обновления, мониторинг", "")
+
+Rel(PublicSite, DepositPlatform, "API ставок и приём заявок с публичного сайта", "HTTPS")
+Rel(InternetBank, DepositPlatform, "API ставок и приём заявок из интернет-банка", "HTTPS")
+Rel(InternetBank, SmsGatewaySystem, "Запрос OTP СМС для подтверждения заявки", "HTTPS")
+Rel(InternetBank, KafkaBroker, "Публикует события по действиям клиента (опционально)", "Kafka event")
+
+Rel(DepositPlatform, CallcenterSystem, "Передаёт заявки и лиды в КЦ", "HTTPS")
+Rel(DepositPlatform, SmsGatewaySystem, "Отправка СМС о ставке и открытии депозита", "HTTPS")
+Rel(DepositPlatform, KafkaBroker, "Публикует события по заявкам и депозитам (опционально)", "Kafka event")
+Rel(CallcenterSystem, DepositPlatform, "Обновляет статусы заявок по результатам звонков", "HTTPS")
+Rel(PartnerCcSystem, DepositPlatform, "Пакетная передача лидов партнёра", "File transfer")
+Rel(SmsGatewaySystem, TelecomOperator, "Передаёт СМС во внешнего оператора связи", "SMS")
+
+Rel(BranchEmployee, AbsDesktopClient, "Оформляет депозит и идентифицирует клиента при визите", "Desktop клиент")
+Rel(DepositsBackoffice, AbsDesktopClient, "Открывает депозиты по онлайн-заявкам и корректирует параметры", "Desktop клиент")
+Rel(CreditsBackoffice, AbsDesktopClient, "Оценивает кредитный риск и согласует спецставки", "Desktop клиент")
+
+Rel(DepositPlatform, AbsRiskViews, "Читает агрегированные данные риска и лимитов (read-only)", "SQL")
+Rel(AbsBatch, KafkaBroker, "Публикует агрегированные показатели и справочники (опционально)", "Kafka event")
+Rel(AbsDesktopClient, AbsCore, "Бизнес-операции по депозитам, счетам и кредитам", "Proprietary / HTTPS")
+Rel(AbsCore, AbsOracleDb, "Запись и чтение счетов, депозитов, кредитов и проводок", "SQL")
+Rel(AbsBatch, AbsOracleDb, "Ночные расчёты, отчёты и подготовка агрегатов", "SQL")
+Rel(AbsBatch, AbsRiskViews, "Наполняет витрину риска агрегированными показателями", "SQL")
+
+Rel(InternetBank, AbsCore, "Использует интеграцию для отображения счетов и открытых депозитов", "HTTPS")
+Rel(AbsCore, InternetBank, "Предоставляет данные по уже открытым депозитам через интеграцию", "HTTPS")
+
+@enduml

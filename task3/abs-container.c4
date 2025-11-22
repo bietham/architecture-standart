@@ -1,0 +1,91 @@
+specification {
+
+    // Новый контейнер, специфичный для диаграммы АБС
+    element abs-risk-views {
+        title 'Витрина риска АБС'
+        summary 'Материализованные представления/таблицы с агрегированными показателями риска для внешнего чтения'
+        technology 'Oracle views / materialized views'
+        notation 'Container'
+        style {
+            shape cylinder
+            color primary
+        }
+    }
+
+}
+
+model {
+
+    extend abs-system {
+
+        // Внутренние контейнеры АБС
+        abs-desktop-client abs-desktop-client
+        abs-core abs-core
+                    abs-oracle-db abs-oracle-db
+        abs-batch abs-batch
+
+        // Новая витрина риска (логически отдельный контейнер, но физически в Oracle)
+        abs-risk-views abs-risk-views
+
+        // Взаимодействия контейнеров внутри АБС
+
+        abs-desktop-client -[https]-> abs-core
+            'Бизнес-операции по депозитам, счетам и кредитам'
+
+        abs-core -[db]-> abs-oracle-db
+            'Запись и чтение счетов, депозитов, кредитов, проводок'
+
+        abs-batch -[db]-> abs-oracle-db
+            'Ночные расчёты, отчёты, подготовка агрегатов'
+
+        abs-batch -[db]-> abs-risk-views
+            'Наполняет витрину риска агрегированными показателями'
+
+    }
+
+    //
+    // Связи с внешними участниками/системами (сами элементы уже есть в контексте)
+    //
+
+    // Кто реально работает с контейнерами АБС
+    branch-employee -> abs-system.abs-desktop-client
+        'Оформляет депозит и идентифицирует клиента при визите'
+
+    deposits-backoffice -> abs-system.abs-desktop-client
+        'Открывает депозиты по онлайн-заявкам, корректирует параметры'
+
+    credits-backoffice -> abs-system.abs-desktop-client
+        'Оценивает кредитный риск, согласует спецставки'
+
+    it-operator -> abs-system.abs-core
+        'Администрирует АБС, обновления, мониторинг'
+
+    // Платформа ставок читает только витрину риска, а не боевую схему
+    deposit-platform -[db]-> abs-system.abs-risk-views
+        'Читает агрегированные данные риска и лимитов (read-only)'
+
+    // При желании: публикация агрегатов в Kafka
+    abs-system.abs-batch -[event]-> kafka-broker
+        'Публикует агрегированные показатели и справочники (опционально)'
+
+    // Почта остаётся fallback-ом для редких кейсов
+    deposits-backoffice -[file]-> email-system
+        'Письма по нетиповым кейсам и исключениям'
+
+    credits-backoffice -[file]-> email-system
+        'Обмен отчётами по риску и спецусловиям'
+
+}
+
+views {
+
+    view abs-containers {
+        title 'АБС — контейнерная диаграмма'
+        include *,
+            abs-system.*,
+            deposit-platform,
+            email-system,
+            kafka-broker
+    }
+
+}
