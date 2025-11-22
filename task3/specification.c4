@@ -1,0 +1,423 @@
+specification {
+
+    //
+    // Персоны
+    //
+
+    element retail-customer {
+        title 'Клиент банка'
+        notation 'Person'
+        style {
+            shape person
+            color primary
+        }
+    }
+
+    element branch-employee {
+        title 'Сотрудник отделения'
+        notation 'Person'
+        style {
+            shape person
+            color primary
+        }
+    }
+
+    element cc-operator {
+        title 'Оператор кол-центра'
+        notation 'Person'
+        style {
+            shape person
+            color primary
+        }
+    }
+
+    element partner-cc-operator {
+        title 'Оператор партнёрского кол-центра'
+        notation 'Person'
+        style {
+            shape person
+            color secondary
+        }
+    }
+
+    element deposits-backoffice {
+        title 'Сотрудник бэк-офиса депозитов'
+        notation 'Person'
+        style {
+            shape person
+            color primary
+        }
+    }
+
+    element credits-backoffice {
+        title 'Сотрудник бэк-офиса кредитов'
+        notation 'Person'
+        style {
+            shape person
+            color primary
+        }
+    }
+
+    element it-operator {
+        title 'Сотрудник ИТ / администратор'
+        notation 'Person'
+        style {
+            shape person
+            color muted
+        }
+    }
+
+    //
+    // Системы (System)
+    //
+
+    element public-site {
+        title 'Публичный сайт банка'
+        summary 'Информационный сайт, точка входа для новых клиентов'
+        technology 'PHP, React.js'
+        notation 'System'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element internet-bank {
+        title 'Интернет-банк'
+        summary 'Онлайн-канал для существующих клиентов'
+        technology 'ASP.NET MVC 4.5, .NET Framework'
+        notation 'System'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element deposit-platform {
+        title 'Платформа онлайн-депозитов'
+        summary 'Сервисы заявок и ставок по депозитам'
+        technology '.NET / Java, MS SQL / Oracle'
+        notation 'System'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element callcenter-system {
+        title 'Система кол-центра банка'
+        summary 'CRM-платформа подрядчика, используется как КЦ'
+        technology 'React.js, Spring Boot, PostgreSQL'
+        notation 'System'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element partner-cc-system {
+        title 'Система партнёрского кол-центра'
+        summary 'Внешний КЦ партнёра'
+        technology 'Внешняя система'
+        notation 'System'
+        style {
+            shape rectangle
+            color secondary
+        }
+    }
+
+    element abs-system {
+        title 'АБС'
+        summary 'Автоматизированная банковская система, система учёта'
+        technology 'Delphi клиент, Oracle, PL/SQL'
+        notation 'System'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element sms-gateway-system {
+        title 'СМС-шлюз'
+        summary 'Шлюз банка для отправки СМС'
+        technology 'HTTP API'
+        notation 'System'
+        style {
+            shape rectangle
+            color secondary
+        }
+    }
+
+    element telecom-operator {
+        title 'Телеком-оператор'
+        summary 'Внешний оператор связи для СМС'
+        technology 'SMPP/SMS'
+        notation 'System'
+        style {
+            shape rectangle
+            color muted
+        }
+    }
+
+    element email-system {
+        title 'Корпоративная почта'
+        summary 'Обмен письмами между фронт- и бэк-офисом'
+        technology 'SMTP'
+        notation 'System'
+        style {
+            shape rectangle
+            color muted
+        }
+    }
+
+    element kafka-broker {
+        title 'Kafka'
+        summary 'Брокер сообщений для асинхронных интеграций'
+        technology 'Kafka'
+        notation 'System'
+        style {
+            shape queue
+            color primary
+        }
+    }
+
+    //
+    // Контейнеры (Container) для сайта
+    //
+
+    element site-frontend {
+        title 'Фронтенд сайта'
+        summary 'React SPA, страницы депозитов и форма заявки'
+        technology 'React.js'
+        notation 'Container'
+        style {
+            shape browser
+            color primary
+        }
+    }
+
+    element site-backend {
+        title 'Бэкенд сайта'
+        summary 'PHP-приложение, API для подачи заявки'
+        technology 'PHP'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    //
+    // Контейнеры для интернет-банка
+    //
+
+    element ib-webapp {
+        title 'Веб-приложение интернет-банка'
+        summary 'Монолит ASP.NET MVC, включает модуль депозитов'
+        technology 'ASP.NET MVC 4.5'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element ib-db {
+        title 'База данных интернет-банка'
+        summary 'Хранение данных профиля и кэша продуктов'
+        technology 'MS SQL Server'
+        notation 'Container'
+        style {
+            shape cylinder
+            color primary
+        }
+    }
+
+    element ib-job {
+        title 'Фоновый сервис интернет-банка'
+        summary 'Плановые задачи, кэширование справочников'
+        technology '.NET Service / Scheduled job'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    //
+    // Контейнеры платформы депозитов
+    //
+
+    element deposit-app-service {
+        title 'Сервис заявок на депозиты'
+        summary 'Приём, хранение и обработка заявок с каналов'
+        technology '.NET / Java'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element deposit-app-db {
+        title 'БД заявок на депозиты'
+        summary 'Хранение заявок и статусов'
+        technology 'MS SQL / Oracle'
+        notation 'Container'
+        style {
+            shape cylinder
+            color primary
+        }
+    }
+
+    element deposit-rate-service {
+        title 'Сервис ставок по депозитам'
+        summary 'Централизованное хранилище продуктов и ставок'
+        technology '.NET / Java'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element deposit-rate-db {
+        title 'БД ставок по депозитам'
+        summary 'Хранение продуктов, ставок и правил'
+        technology 'MS SQL / Oracle'
+        notation 'Container'
+        style {
+            shape cylinder
+            color primary
+        }
+    }
+
+    //
+    // Контейнеры системы кол-центра
+    //
+
+    element cc-webapp {
+        title 'Веб-приложение КЦ'
+        summary 'Рабочее место оператора КЦ'
+        technology 'React.js'
+        notation 'Container'
+        style {
+            shape browser
+            color primary
+        }
+    }
+
+    element cc-backend {
+        title 'Бэкенд КЦ'
+        summary 'Spring Boot, бизнес-логика КЦ'
+        technology 'Spring Boot'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element cc-db {
+        title 'БД КЦ'
+        summary 'Хранение обращений и звонков'
+        technology 'PostgreSQL'
+        notation 'Container'
+        style {
+            shape cylinder
+            color primary
+        }
+    }
+
+    //
+    // Контейнеры АБС
+    //
+
+    element abs-desktop-client {
+        title 'Десктоп-клиент АБС'
+        summary 'Рабочее место сотрудников фронта и бэка'
+        technology 'Delphi'
+        notation 'Container'
+        style {
+            shape browser
+            color primary
+        }
+    }
+
+    element abs-core {
+        title 'Сервер приложений АБС'
+        summary 'Серверная логика АБС (депозиты, кредиты и пр.)'
+        technology 'Delphi / PL/SQL'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element abs-oracle-db {
+        title 'База данных АБС'
+        summary 'Счета, депозиты, кредиты, проводки'
+        technology 'Oracle'
+        notation 'Container'
+        style {
+            shape cylinder
+            color primary
+        }
+    }
+
+    element abs-batch {
+        title 'Пакетные задачи АБС'
+        summary 'Ночные/плановые задания, отчёты, агрегации'
+        technology 'PL/SQL jobs / batch'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    //
+    // Контейнеры СМС-шлюза
+    //
+
+    element sms-gateway-api {
+        title 'API СМС-шлюза'
+        summary 'HTTP API для отправки СМС'
+        technology 'HTTP API'
+        notation 'Container'
+        style {
+            shape rectangle
+            color secondary
+        }
+    }
+
+    //
+    // Типы связей
+    //
+
+    relationship https {
+        technology 'HTTPS'
+    }
+
+    relationship http {
+        technology 'HTTP/REST'
+    }
+
+    relationship db {
+        technology 'SQL'
+    }
+
+    relationship sms {
+        technology 'SMS'
+    }
+
+    relationship event {
+        technology 'Kafka event'
+    }
+
+    relationship file {
+        technology 'File transfer'
+    }
+
+}

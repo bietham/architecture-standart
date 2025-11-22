@@ -1,0 +1,55 @@
+@startuml
+!include <c4/C4_Container.puml>
+
+title АБС — контейнерная диаграмма (Task4)
+
+Person(RetailCustomer, "Клиент банка", "Звонит в кол-центр банка или партнёра")
+Person(CcOperator, "Оператор кол-центра банка", "Работает в системе кол-центра банка")
+Person(PartnerCcOperator, "Оператор партнёрского кол-центра", "Работает в системе партнёрского КЦ")
+Person(DepositsBackoffice, "Сотрудник бэк-офиса депозитов", "Открывает депозиты и управляет ставками")
+Person(CreditsBackoffice, "Сотрудник бэк-офиса кредитов", "Оценивает кредитный риск и согласует спецставки")
+Person(ItOperator, "ИТ-администратор", "Администрирует АБС и интеграции")
+
+System(DepositPlatform, "Платформа онлайн-депозитов", ".NET / Java, MS SQL / Oracle", "Сервисы ставок и заявок по депозитам")
+System(CallcenterSystem, "Система кол-центра банка", "React.js, Spring Boot, PostgreSQL", "Рабочее место операторов КЦ")
+System(FileTransferSystem, "Файловый шлюз для партнёрского КЦ", "Secure file transfer", "Безопасная передача файлов ставок партнёру")
+System_Ext(PartnerCcSystem, "Система партнёрского кол-центра", "Внешняя платформа КЦ", "Внешняя система КЦ партнёра")
+System(MonitoringSystem, "Мониторинг и алертинг", "Prometheus / Grafana / др.", "Сбор метрик и алертирование интеграций")
+
+System_Boundary(AbsSystemBoundary, "АБС") {
+  Container(AbsDesktopClient, "Десктоп-клиент АБС", "Delphi", "Рабочее место сотрудников фронта и бэка")
+  Container(AbsBatch, "Batch-процессы АБС", "PL/SQL jobs / batch", "Ночные и регламентные задания, отчёты, агрегации")
+  Container(AbsCore, "Сервер приложений АБС", "Delphi / сервер АБС", "Серверная логика АБС: депозиты, кредиты, счета")
+  ContainerDb(AbsRiskViews, "Витрина риска АБС", "Oracle views / materialized views", "Агрегированные показатели риска для расчёта ставок")
+  ContainerDb(AbsOracleDb, "База данных АБС", "Oracle", "Счета, депозиты, кредиты, проводки")
+}
+
+Rel(RetailCustomer, CallcenterSystem, "Звонит в КЦ банка, уточняет условия депозитов", "Телефония")
+Rel(RetailCustomer, PartnerCcSystem, "Звонит в партнёрский КЦ, уточняет условия депозитов", "Телефония")
+Rel(CcOperator, CallcenterSystem, "Работает в системе кол-центра банка", "UI")
+Rel(PartnerCcOperator, PartnerCcSystem, "Работает в системе партнёрского КЦ", "UI")
+
+Rel(DepositsBackoffice, DepositPlatform, "Настраивает и утверждает ставки по депозитам", "UI / админка")
+Rel(DepositsBackoffice, AbsDesktopClient, "Открывает депозиты по онлайн-заявкам, корректирует параметры", "Desktop клиент")
+Rel(CreditsBackoffice, AbsDesktopClient, "Оценивает кредитный риск, согласует спецставки", "Desktop клиент")
+
+Rel(ItOperator, DepositPlatform, "Поддерживает платформу депозитов", "")
+Rel(ItOperator, CallcenterSystem, "Поддерживает систему КЦ", "")
+Rel(ItOperator, FileTransferSystem, "Поддерживает файловый шлюз для партнёра", "")
+Rel(ItOperator, AbsCore, "Администрирует АБС, контролирует работоспособность", "")
+
+Rel(CallcenterSystem, DepositPlatform, "Запрашивает актуальные ставки по депозитам по API", "HTTPS")
+Rel(DepositPlatform, CallcenterSystem, "Возвращает список депозитных продуктов и ставок для КЦ", "HTTPS")
+Rel(DepositPlatform, FileTransferSystem, "Формирует и передаёт файл с актуальными ставками", "Secure file transfer")
+Rel(DepositPlatform, AbsRiskViews, "Читает агрегированные показатели риска и лимитов (read-only)", "HTTPS")
+Rel(DepositPlatform, MonitoringSystem, "Отправляет метрики и логи по API ставок и экспорту файлов", "HTTPS")
+Rel(CallcenterSystem, MonitoringSystem, "Метрики запросов ставок и ошибок КЦ", "HTTPS")
+Rel(FileTransferSystem, PartnerCcSystem, "Доставляет файл ставок в систему партнёрского КЦ", "Secure file transfer")
+Rel(FileTransferSystem, MonitoringSystem, "Метрики успешной и неуспешной доставки файлов партнёру", "HTTPS")
+
+Rel(AbsDesktopClient, AbsCore, "Операции по счетам, депозитам и кредитам", "Proprietary / HTTPS")
+Rel(AbsCore, AbsOracleDb, "Чтение и запись счетов, депозитов, кредитов и проводок", "TCP/IP")
+Rel(AbsBatch, AbsOracleDb, "Ночные и пакетные расчёты, отчёты и агрегации", "TCP/IP")
+Rel(AbsBatch, AbsRiskViews, "Наполняет витрину риска агрегированными показателями", "TCP/IP")
+
+@enduml

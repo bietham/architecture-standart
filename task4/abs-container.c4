@@ -1,0 +1,102 @@
+specification {
+
+    // Контейнеры АБС, которых нет в общей specification
+
+    element abs-desktop-client {
+        title 'Десктоп-клиент АБС'
+        summary 'Рабочее место сотрудников фронта и бэка'
+        technology 'Delphi'
+        notation 'Container'
+        style {
+            shape browser
+            color primary
+        }
+    }
+
+    element abs-core {
+        title 'Сервер приложений АБС'
+        summary 'Серверная логика АБС (депозиты, кредиты, счета)'
+        technology 'Delphi / сервер АБС'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+    element abs-oracle-db {
+        title 'БД АБС'
+        summary 'Счета, депозиты, кредиты, проводки'
+        technology 'Oracle'
+        notation 'Container'
+        style {
+            shape cylinder
+            color primary
+        }
+    }
+
+    element abs-batch {
+        title 'Batch-процессы АБС'
+        summary 'Ночные и регламентные задания, отчёты, агрегации'
+        technology 'PL/SQL jobs / batch'
+        notation 'Container'
+        style {
+            shape rectangle
+            color primary
+        }
+    }
+
+}
+
+model {
+
+    extend abs-system {
+
+        abs-desktop-client abs-desktop-client
+        abs-core abs-core 
+        abs-oracle-db abs-oracle-db
+        abs-batch abs-batch
+        abs-risk-views abs-risk-views
+
+        // Внутренние связи
+
+        abs-desktop-client -[https]-> abs-core
+            'Операции по счетам, депозитам, кредитам'
+
+        abs-core -[db]-> abs-oracle-db
+            'Чтение/запись счетов, депозитов, кредитов, проводок'
+
+        abs-batch -[db]-> abs-oracle-db
+            'Ночные/пакетные расчёты, отчёты, агрегации'
+
+        abs-batch -[db]-> abs-risk-views
+            'Наполняет витрину риска агрегированными показателями'
+
+    }
+
+    // Внешние связи
+
+    deposits-backoffice -> abs-system.abs-desktop-client
+        'Открывает депозиты по онлайн-заявкам, корректирует параметры'
+
+    credits-backoffice -> abs-system.abs-desktop-client
+        'Оценивает кредитный риск, согласует спецставки'
+
+    it-operator -> abs-system.abs-core
+        'Администрирует АБС, контролирует работоспособность'
+
+    deposit-platform -[https]-> abs-system.abs-risk-views
+        'Читает агрегированные показатели риска/лимитов (read-only)'
+
+}
+
+views {
+
+    view abs-containers {
+        title 'АБС — контейнерная диаграмма (Task4)'
+        include *,
+            abs-system.*,
+            deposit-platform
+    }
+
+}

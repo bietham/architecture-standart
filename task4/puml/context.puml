@@ -1,0 +1,78 @@
+@startuml
+!include <c4/C4_Container.puml>
+
+title Передача ставок в кол-центры — контекст (Task 4)
+
+' === Персоны ===
+Person(RetailCustomer, "Клиент банка", "Звонит в кол-центр банка или партнёра")
+
+Person(CcOperator, "Оператор кол-центра банка","Консультирует клиентов по депозитам")
+
+Person(PartnerCcOperator, "Оператор партнёрского кол-центра","Консультирует клиентов по депозитам")
+
+Person(DepositsBackoffice, "Сотрудник бэк-офиса депозитов","Управляет депозитными продуктами и ставками")
+
+Person(CreditsBackoffice, "Сотрудник бэк-офиса кредитов","Работает с кредитными продуктами")
+
+Person(ItOperator, "ИТ-администратор","Поддерживает ИТ-системы и интеграции")
+
+' === Системы банка ===
+System_Boundary(Bank, "Банк «Стандарт»") {
+  System(DepositPlatform, "Платформа онлайн-депозитов", ".NET / Java, MS SQL / Oracle", "Сервисы ставок и заявок по депозитам")
+
+  System(CallcenterSystem, "Система кол-центра банка", "React.js, Spring Boot, PostgreSQL", "Рабочее место операторов КЦ")
+
+  System(AbsSystem, "АБС", "Delphi, Oracle, PL/SQL", "Автоматизированная банковская система")
+
+  System(FileTransferSystem, "Файловый шлюз для партнёрского КЦ", "Secure file transfer", "Безопасная передача файлов ставок партнёру")
+
+  System(MonitoringSystem, "Мониторинг и алертинг", "Prometheus / Grafana / др.", "Сбор метрик и алертирование интеграций")
+}
+
+' === Партнёрский кол-центр ===
+System_Boundary(PartnerCC, "Партнёрский кол-центр") {
+  System_Ext(PartnerCcSystem, "Система партнёрского кол-центра", "Внешняя платформа КЦ", "Внешняя система КЦ партнёра")
+}
+
+' === Связи: клиенты и операторы ===
+Rel(RetailCustomer, CallcenterSystem, "Звонит в КЦ банка, уточняет условия депозитов", "Телефония")
+
+Rel(RetailCustomer, PartnerCcSystem, "Звонит в партнёрский КЦ, уточняет условия депозитов", "Телефония")
+
+Rel(CcOperator, CallcenterSystem, "Работает в системе кол-центра банка", "UI / рабочее место")
+
+Rel(PartnerCcOperator, PartnerCcSystem, "Работает в системе партнёрского КЦ", "UI / рабочее место")
+
+' === Связи: сотрудники банка → системы ===
+Rel(DepositsBackoffice, DepositPlatform, "Настраивает и утверждает ставки по депозитам", "")
+
+Rel(DepositsBackoffice, AbsSystem, "Открывает депозиты по онлайн-заявкам, корректирует параметры", "")
+
+Rel(CreditsBackoffice, AbsSystem, "[...]", "")
+
+Rel(ItOperator, DepositPlatform, "Поддерживает платформу депозитов", "")
+
+Rel(ItOperator, CallcenterSystem, "Поддерживает систему КЦ", "")
+
+Rel(ItOperator, AbsSystem, "Администрирует АБС, контролирует работоспособность", "")
+
+Rel(ItOperator, FileTransferSystem, "Поддерживает файловый шлюз для партнёра", "")
+
+' === Интеграции систем ===
+Rel(CallcenterSystem, DepositPlatform, "Запрашивает актуальные ставки по депозитам по API", "HTTPS")
+
+Rel(DepositPlatform, CallcenterSystem, "Возвращает список депозитных продуктов и ставок для КЦ", "HTTPS")
+
+Rel(DepositPlatform, AbsSystem, "Читает агрегированные данные риска из витрины АБС (read-only)", "HTTPS")
+
+Rel(DepositPlatform, FileTransferSystem, "Формирует и передаёт файл с актуальными ставками", "Secure file transfer")
+
+Rel(DepositPlatform, MonitoringSystem,  "Отправляет метрики и логи по API ставок и экспорту файлов", "HTTPS")
+
+Rel(CallcenterSystem, MonitoringSystem,"Метрики запросов ставок и ошибок КЦ", "HTTPS")
+
+Rel(FileTransferSystem, PartnerCcSystem,"Доставляет файл ставок в систему партнёрского КЦ", "Secure file transfer")
+
+Rel(FileTransferSystem, MonitoringSystem,"Метрики успешной/неуспешной доставки файлов партнёру", "HTTPS")
+
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+!include <c4/C4_Container.puml>
+
+title Платформа депозитов — контейнерная диаграмма (Task4)
+
+Person(DepositsBackoffice, "Сотрудник бэк-офиса депозитов", "Создаёт и обновляет ставки и продукты")
+Person(CreditsBackoffice, "Сотрудник бэк-офиса кредитов", "Работает с данными по риску в АБС")
+System(CallcenterSystem, "Система кол-центра банка", "КЦ", "Рабочее место операторов КЦ")
+System(FileTransferSystem, "Файловый шлюз для партнёрского КЦ", "Secure file transfer", "Передача файлов ставок партнёру")
+System(MonitoringSystem, "Мониторинг и алертинг", "Prometheus / Grafana / др.", "Метрики и алерты интеграций")
+
+System_Boundary(DepositPlatformBoundary, "Платформа депозитов") {
+  Container(DepositRateService, "deposit-rate-service", ".NET / Java / др.", "Бизнес-логика управления ставками и продуктами")
+  ContainerDb(DepositRateDb, "deposit-rate-db", "MS SQL / Oracle", "Данные продуктов, базовых ставок и правил")
+  Container(DepositRateAdminUi, "deposit-rate-admin-ui", "Web UI (.NET / React / др.)", "Веб-интерфейс бэк-офиса для управления ставками")
+  Container(DepositExportJob, "deposit-export-job", "Job / Scheduler", "Формирует файл ставок для партнёрского КЦ")
+}
+
+System_Boundary(AbsSystemBoundary, "АБС") {
+  ContainerDb(AbsRiskViews, "abs-risk-views", "Oracle views / materialized views", "Агрегированные показатели риска и лимитов (read-only)")
+}
+
+Rel(DepositsBackoffice, DepositRateAdminUi, "Создаёт и обновляет ставки/продукты в едином интерфейсе", "HTTPS")
+Rel(CreditsBackoffice, AbsRiskViews, "Работает с данными по риску в АБС (существующий процесс)", "")
+Rel(DepositRateAdminUi, DepositRateService, "UI бэк-офиса вызывает API управления ставками", "HTTPS")
+Rel(DepositRateService, DepositRateDb, "Читает и сохраняет продукты, базовые ставки и правила", "SQL")
+Rel(DepositExportJob, DepositRateDb, "Читает актуальные ставки для формирования файла партнёру", "SQL")
+Rel(DepositRateService, AbsRiskViews, "Использует агрегированные показатели риска/лимитов (read-only)", "DB / read-only")
+Rel(CallcenterSystem, DepositRateService, "Запрашивает актуальные ставки для консультации клиента", "HTTPS")
+Rel(DepositExportJob, FileTransferSystem, "Выгружает файл ставок для партнёрского КЦ", "File transfer")
+Rel(DepositRateService, MonitoringSystem, "Отправляет метрики доступности и времени ответа API ставок", "HTTPS")
+Rel(DepositExportJob, MonitoringSystem, "Метрики успешных и ошибочных выгрузок файлов партнёру", "HTTPS")
+
+@enduml
