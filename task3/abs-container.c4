@@ -83,7 +83,7 @@ views {
         title 'АБС — контейнерная диаграмма'
         include *,
             abs-system.*,
-            deposit-platform.deposit-rate-service,
+            deposit-platform,
             email-system,
             kafka-broker
     }

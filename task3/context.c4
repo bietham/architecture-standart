@@ -109,7 +109,7 @@ model {
 views {
 
     view context {
-        title 'Онлайн-депозиты — диаграмма контекста'
+        title 'Диаграмма контекста'
         include *,
             public-site,
             internet-bank,
